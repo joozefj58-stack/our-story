@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172a" />
+  <title>ونسة وتحدي | العب ويا أصدقائك</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeLink"><span class="brand-mark">🎮</span><span>ونسة <b>وتحدي</b><small>اللعب أحلى ويّا الربع</small></span></a>
+      <nav class="desktop-nav">
+        <button class="nav-link active" data-page="home">الرئيسية</button>
+        <button class="nav-link" data-page="games">الألعاب</button>
+        <button class="nav-link" data-page="challenge">تحدّى نفسك</button>
+        <button class="nav-link" data-page="leaderboard">لوحة الأبطال</button>
+      </nav>
+      <div class="profile-chip"><span class="avatar" id="avatarSmall">😎</span><span id="headerName">ضيف</span></div>
+    </header>
+
+    <main>
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">✨ جمعة حلوة وتحدّي أحلى</span>
+            <h1>الونسة تبدي من هنا،<br><em>والفوز إلك!</em></h1>
+            <p>اجمع أصدقائك، سوّوا غرفة، واختاروا لعبتكم. تحدّيات وضحك ومنافسة بانتظاركم.</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="createRoomHero">＋ سوّي غرفة</button>
+              <button class="btn ghost" data-goto="games">اكتشف الألعاب ←</button>
+            </div>
+            <div class="hero-stats"><div><b>32</b><span>لعبة بالقائمة</span></div><div><b>5</b><span>تصنيفات</span></div><div><b>∞</b><span>ونسة</span></div></div>
+          </div>
+          <div class="hero-art"><div class="orbit orbit-a">🎲</div><div class="orbit orbit-b">♟️</div><div class="orbit orbit-c">🃏</div><div class="game-tile tile-main">🎮<b>جاهز للتحدّي؟</b><small>غرفتك تنتظرك</small></div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+        </div>
+
+        <section class="quick-room panel">
+          <div><span class="section-kicker">عندك كود غرفة؟</span><h2>ادخل على أصدقائك بسرعة</h2><p>اكتب الكود اللي وصلك وادخل للغرفة.</p></div>
+          <div class="join-inline"><input id="quickCode" maxlength="6" placeholder="مثلاً A7K9Q2" aria-label="كود الغرفة"><button class="btn primary" id="quickJoin">دخول الغرفة</button></div>
+        </section>
+
+        <div class="section-head"><div><span class="section-kicker">اختار جوّك</span><h2>ابدأ اللعب</h2></div><button class="text-button" data-goto="games">كل الألعاب ←</button></div>
+        <div class="mode-grid">
+          <button class="mode-card mode-purple" id="createRoomCard"><span>👥</span><b>ويا الأصدقاء</b><small>سوّي غرفة وشارك الكود</small><i>ابدأ ←</i></button>
+          <button class="mode-card mode-blue" data-goto="games"><span>🌐</span><b>تحدّي أونلاين</b><small>اختار لعبة ودوّر منافس</small><i>استكشف ←</i></button>
+          <button class="mode-card mode-orange" data-goto="games"><span>🤖</span><b>ويا الكمبيوتر</b><small>تدرّب وطوّر مهاراتك</small><i>العب ←</i></button>
+        </div>
+
+        <div class="section-head"><div><span class="section-kicker">مختارة إلك</span><h2>ألعاب مشهورة</h2></div></div>
+        <div class="featured-grid" id="featuredGames"></div>
+      </section>
+
+      <section id="page-games" class="page">
+        <div class="page-title"><div><span class="section-kicker">كل المتعة بمكان واحد</span><h1>مكتبة الألعاب</h1><p>اختار لعبة، واجمع الربع، وخلّ التحدّي يبدي.</p></div><div class="game-count"><b>32</b><span>لعبة</span></div></div>
+        <div class="toolbar"><input id="gameSearch" placeholder="🔎 ابحث عن لعبة..." /><div class="filters" id="filters"></div></div>
+        <div class="games-grid" id="gamesGrid"></div>
+      </section>
+
+      <section id="page-challenge" class="page">
+        <div class="page-title"><div><span class="section-kicker">تحدّى قدراتك</span><h1>تحدّى نفسك</h1><p>تحديات فردية خفيفة، سجّل أفضل نتيجة إلك.</p></div></div>
+        <div class="challenge-grid">
+          <article class="challenge-card"><span class="challenge-icon">🔤</span><h2>كلمة اليوم</h2><p>خمّن الكلمة السرية خلال ست محاولات.</p><button class="btn primary" id="wordStart">ابدأ التحدّي</button><div id="wordGame" class="mini-game hidden"></div></article>
+          <article class="challenge-card"><span class="challenge-icon">⏱️</span><h2>ساعة الوقت</h2><p>حاول توقف المؤقّت عند خمس ثوانٍ بالضبط.</p><div class="timer-display" id="timerDisplay">0.00</div><button class="btn primary" id="timerBtn">ابدأ</button><p id="timerResult" class="result-line"></p></article>
+          <article class="challenge-card"><span class="challenge-icon">🔢</span><h2>2048</h2><p>ادمج الأرقام ووصل إلى 2048. استخدم الأسهم أو أزرار الحركة.</p><div id="board2048" class="board-2048"></div><div class="board-controls"><button data-move="up">↑</button><button data-move="right">←</button><button data-move="down">↓</button><button data-move="left">→</button></div><button class="btn ghost" id="reset2048">إعادة اللعبة</button></article>
+        </div>
+      </section>
+
+      <section id="page-leaderboard" class="page">
+        <div class="page-title"><div><span class="section-kicker">الأقوى بين الربع</span><h1>لوحة الأبطال</h1><p>نتائج هذا الجهاز حالياً. اربط قاعدة البيانات لتجميع نتائج كل اللاعبين.</p></div></div>
+        <div class="panel leaderboard"><div class="leader-row leader-header"><span>الترتيب</span><span>اللاعب</span><span>النقاط</span></div><div id="leaderRows"></div></div>
+      </section>
+
+      <section id="page-room" class="page">
+        <div class="page-title"><div><span class="section-kicker">غرفة اللعب</span><h1>غرفتك ويّا الربع</h1><p>شارك الكود حتى ينضمون إلك.</p></div><span class="live-pill"><i></i> اتصال مباشر</span></div>
+        <div class="room-layout">
+          <div class="panel room-main"><div class="room-code-wrap"><span>كود الغرفة</span><div class="room-code" id="roomCode">------</div><button class="btn ghost" id="copyCode">نسخ الكود</button></div><div class="room-status" id="roomStatus">جاري الاتصال...</div><h2>اللاعبون <span id="playerCount">0</span></h2><div id="playersList" class="players-list"></div><div class="room-game-picker"><label for="roomGameSelect">اختاروا اللعبة</label><select id="roomGameSelect"></select><button class="btn primary" id="startRoomGame">ابدأ اللعبة</button></div><button class="text-button danger" id="leaveRoom">مغادرة الغرفة</button></div>
+          <div class="panel room-side"><span class="section-kicker">اللعبة المختارة</span><div class="room-selected-icon" id="roomGameIcon">🎲</div><h2 id="roomGameName">اختاروا لعبة</h2><p id="roomGameDesc">من القائمة اختاروا اللعبة اللي تريدون تلعبوها.</p><div id="roomGameArea" class="room-game-area"><p>من يبدأ صاحب الغرفة، وبعدها تگدرون تباشرون.</p></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>🎮 ونسة وتحدي</span><span>اللعب أحلى ويّا الربع © 2026</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="nameModal"><div class="modal"><button class="modal-close" id="closeName">×</button><span class="modal-icon">👋</span><h2>هلا بيك!</h2><p>شنو الاسم اللي تحب يظهر لأصدقائك؟</p><input id="playerNameInput" maxlength="18" placeholder="اكتب اسمك"><button class="btn primary full" id="saveName">يلا نبدي</button></div></div>
+  <div class="modal-backdrop hidden" id="createModal"><div class="modal"><button class="modal-close" id="closeCreate">×</button><span class="modal-icon">👥</span><h2>سوّي غرفة جديدة</h2><p>اختار اسمك وبعدين شارك كود الغرفة ويا أصدقائك.</p><input id="createName" maxlength="18" placeholder="اسمك"><button class="btn primary full" id="confirmCreate">إنشاء الغرفة</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
